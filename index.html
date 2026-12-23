@@ -1,0 +1,51 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Störning på väg till jobbet – övningscase för produktägare</title><style>
+:root{--bg:#eef1f4;--fg:#14213d;--card:#fff;--sign:#14213d;--amber:#ffb000}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1526;--fg:#e8edf5;--card:#17223a;--sign:#050a14}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif}
+main,header div{max-width:46rem;margin:auto;padding:1rem}header{background:var(--sign);color:var(--amber)}
+h1{line-height:1.15;font-size:2rem}h2{border-bottom:4px solid var(--amber);margin-top:2.5rem}
+section,details{background:var(--card);padding:.5rem 1rem;margin:.8rem 0}summary{cursor:pointer;font-weight:700}
+button{font:inherit;padding:.3rem .8rem;background:var(--amber);color:#14213d;border:0;cursor:pointer}
+pre{white-space:pre-wrap;font:inherit}a{color:inherit}</style></head><body>
+<header><div><h1>Störning på väg till jobbet</h1><p>Du är produktägare för en liten tjänst som ska hjälpa pendlare att fatta bättre beslut när trafiken strular. Vad ska ni bygga först, och varför?</p></div></header><main>
+<p><strong>Allt underlag nedan är påhittat för övningen</strong>, även störningarna. Lägg inte in personuppgifter eller intern information i AI-verktyget utan att det är tillåtet.</p>
+<h2>Underlag</h2><div id="data">
+<details><summary>Intervjuer (6)</summary><pre>
+I1 Amira, undersköterska: ”Jag börjar 06.45. Kommer jag sent får nattpersonalen stanna. Jag vill veta innan jag går hemifrån.”
+I2 Jonas, utvecklare: ”Förseningar gör inget, jag jobbar på tåget. Det jobbiga är att inte veta om det är 5 eller 40 minuter.”
+I3 Birgitta, 71, använder rollator: ”Ersättningsbuss hjälper inte om jag inte kan komma på den.”
+I4 Leo, gymnasieelev: ”Jag kollar ingenting. Kompisarna skriver i chatten.”
+I5 Sara, förälder: ”Notiser? Jag har stängt av dem. Det kom tio om dagen om linjer jag aldrig åker.”
+I6 Mikael, butikschef: ”Jag vill ha en alternativ väg direkt. Varför det är stopp bryr jag mig inte om.”</pre></details>
+<details><summary>Kundtjänstärenden (20)</summary><pre>
+1 Ingen info förrän jag stod på perrongen. 2 Appen sa 4 min i en kvart. 3 Hissen var trasig, stod ingenstans. 4 För många notiser. 5 Vilken ersättningsbuss går var? 6 Vill ha pengar tillbaka. 7 Hittade inte hållplatsen för ersättningsbussen. 8 Olika besked på skylt och i app. 9 Ingen notis trots inställt. 10 Texten var obegriplig. 11 Kan ni säga hur länge det varar? 12 Engelska saknas. 13 Missade läkartid. 14 Skärmläsaren läser inte störningen. 15 Alternativa resan var också störd. 16 Fick notis efter att felet var löst. 17 Vill välja bara mina linjer. 18 Rulltrappan avstängd igen. 19 Ska jag vänta eller gå? 20 Personalen visste inget.</pre></details>
+<details><summary>Störningar, förenklad ögonblicksbild (exempeldata)</summary><pre>
+Tid    Trafikslag  Linje  Meddelande                        Prognos
+06.12  Tunnelbana  17     Signalfel, glesare trafik         saknas
+06.40  Pendeltåg   43     Inställda avgångar, fordonsbrist  till 09.00
+07.05  Buss        4      Vägarbete, hållplats flyttad      till 31/1
+07.18  Tunnelbana  14     Hiss ur funktion vid en station   saknas
+07.31  Spårväg     7      Stopp, olycka                     saknas
+07.55  Tunnelbana  17     Trafiken återgår till normal      –</pre></details>
+<details><summary>Intressenter</summary><pre>
+Kundtjänstchefen: vill minska antalet samtal vid störningar.
+Ekonomichefen: ingen ny bemanning, lansera något inom tre månader.
+Tillgänglighetsansvarig: lösningen måste fungera för alla från dag ett.
+VD: ”Våra användare vill ha en AI-chatt. Bygg det.”</pre></details>
+<details><summary>Backlog (12)</summary><pre>
+1 AI-chatt 2 Pushnotiser för alla störningar 3 Mina linjer 4 Visa prognos för störningens längd 5 Alternativ resväg 6 Mörkt läge 7 Hisstatus 8 ”Förbättra informationen” 9 Engelska 10 Byt databas 11 Karta till ersättningsbuss 12 Ersättningsansökan</pre></details></div>
+<p><button data-c="data">Kopiera allt underlag</button></p>
+<h2>Uppgifter</h2><p>Arbeta i par. En skriver instruktionen, den andra granskar. Byt efter halva passet. Har ni ett eget verksamhetsproblem kan ni använda det i stället.</p>
+<div id="tasks"></div>
+<h2>Granska varje AI-svar</h2><p>Märk påståendena: <strong>fakta</strong> (finns i underlaget, ange var), <strong>antagande</strong> (rimligt men obelagt) eller <strong>förslag</strong> (något att ta ställning till). Vad saknas? Vem har inte hörts? Vilket beslut är ert?</p>
+<p>Vill ni se riktig data: <a href="https://trafiklab.se/sv/api/trafiklab-apis/sl/deviations">SL:s öppna störnings-API hos Trafiklab</a>.</p></main><script>
+const T=[["Session 1a: Användarbehov (40 min)","Hitta tre behov, med belägg och motsägelser.","Du stöttar en produktägare. Utgå bara från underlaget jag klistrar in. Föreslå tre användarbehov. Ange källa för varje, märk antaganden och visa vad som talar emot."],
+["Session 1b: Produktmål och experiment (40 min)","Välj ett behov. Formulera ett mål och ett experiment som kan visa att ni har fel.","Vi har valt detta behov: [behov]. Föreslå två produktmål med mätbar effekt. Ge sedan ett experiment på högst en vecka med hypotes, mått och vad som skulle få oss att överge idén."],
+["Mellan sessionerna (30 min)","Pröva er hypotes på en kollega. Skriv ned vad personen sa, skilt från er tolkning.","Hjälp mig skriva fem öppna, icke ledande frågor för att pröva hypotesen: [hypotes]."],
+["Session 2a: Prototyp och återkoppling (40 min)","Skapa en enkel prototyp och låt ett annat par testa den.","Skapa en klickbar mobilprototyp i en HTML-fil (eller skisser i text) för: [behov]. Högst tre vyer. Använd bara påhittade uppgifter."],
+["Session 2b: Backlog och intressentdialog (40 min)","Prioritera om, förbättra två poster och förbered ett samtal med VD.","Här är backloggen och vårt produktmål: [mål]. Föreslå en ordning med motivering och osäkerheter. Skriv om två poster med acceptanskriterier. Ge VD:s troligaste invändningar."]];
+tasks.innerHTML=T.map((t,i)=>`<section><h3>${t[0]}</h3><p>${t[1]}</p><pre id="p${i}">${t[2]}</pre><p><button data-c="p${i}">Kopiera instruktionen</button></p></section>`).join('');
+onclick=e=>{const b=e.target,id=b.dataset.c;if(!id)return;const el=document.getElementById(id);
+navigator.clipboard.writeText(el.textContent).then(()=>b.textContent='Kopierat',()=>b.textContent='Markera och kopiera texten manuellt')};
+</script></body></html>
